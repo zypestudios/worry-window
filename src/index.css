@@ -1,0 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@300;500;700&family=Space+Grotesk:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: only light;
+}
+
+body {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(101, 116, 205, 0.22), transparent 55%),
+    radial-gradient(circle at 20% 20%, rgba(247, 201, 120, 0.18), transparent 45%),
+    #0b1020;
+}
+
+.glass-panel {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.7));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(6, 10, 23, 0.45);
+  backdrop-filter: blur(12px);
+}
+
+.tone-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.wavy-divider {
+  position: relative;
+}
+
+.wavy-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -18px;
+  width: 100%;
+  height: 18px;
+  background: linear-gradient(90deg, rgba(167, 243, 208, 0.45), rgba(247, 201, 120, 0.45));
+  opacity: 0.25;
+  border-radius: 999px;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 10%;
+  width: 10px;
+  height: 14px;
+  background: linear-gradient(135deg, #f7c978, #a7f3d0);
+  opacity: 0.9;
+  transform: translateY(0) rotate(0deg);
+  border-radius: 2px;
+  animation: confetti-fall 1.1s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(260px) rotate(140deg);
+    opacity: 0;
+  }
+}
+
+.release-glow {
+  animation: releasePulse 0.9s ease-out;
+}
+
+@keyframes releasePulse {
+  0% {
+    box-shadow: 0 0 0 rgba(167, 243, 208, 0.0);
+  }
+  40% {
+    box-shadow: 0 0 28px rgba(167, 243, 208, 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(167, 243, 208, 0);
+  }
+}

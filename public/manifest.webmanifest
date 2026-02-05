@@ -1,0 +1,17 @@
+{
+  "name": "Worry Window",
+  "short_name": "Worry Window",
+  "description": "Schedule your worry time. Dump thoughts now, review them only in your daily window.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1020",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
