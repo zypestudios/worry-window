@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { SectionTitle } from "../components/ModeToggle";
 import { useWorry } from "../context/WorryContext";
+import { useWorryWindow } from "../hooks/useWorryWindow";
 
 const quickTags = ["Work", "Health", "Family", "Money", "Future", "Other"];
 
@@ -9,11 +10,13 @@ const formatTime = (timestamp: number) =>
 
 const DumpView = () => {
   const { entries, addWorry } = useWorry();
+  const { isOpen } = useWorryWindow();
   const [text, setText] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [released, setReleased] = useState(false);
 
   const recentEntries = useMemo(() => entries.slice(0, 4), [entries]);
+  const latestEntry = entries[0];
 
   const toggleTag = (tag: string) => {
     setSelectedTags((prev) =>
@@ -110,7 +113,7 @@ const DumpView = () => {
         </div>
         {recentEntries.length === 0 ? (
           <p className="mt-4 text-sm text-slate-500">No worries logged yet.</p>
-        ) : (
+        ) : isOpen ? (
           <ul className="mt-4 space-y-3 text-sm text-slate-200">
             {recentEntries.map((entry) => (
               <li key={entry.id} className="flex items-start justify-between gap-3">
@@ -119,6 +122,14 @@ const DumpView = () => {
               </li>
             ))}
           </ul>
+        ) : (
+          <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-3 text-xs text-slate-400">
+            <p className="uppercase tracking-[0.3em] text-slate-500">Locked</p>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <span>{entries.length} hidden thoughts</span>
+              <span>{latestEntry ? `Last dump ${formatTime(latestEntry.createdAt)}` : "No entries yet"}</span>
+            </div>
+          </div>
         )}
       </div>
     </div>

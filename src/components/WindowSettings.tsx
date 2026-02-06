@@ -10,6 +10,7 @@ const WindowSettings = () => {
     windowEndLabel
   } = useWorryWindow();
   const { enabled, isSupported, requestPermission, setEnabled } = useWindowNotifications();
+  const canEditWindow = isOpen;
 
   const handleNotifications = async () => {
     if (!isSupported) return;
@@ -43,13 +44,20 @@ const WindowSettings = () => {
           <label className="text-xs uppercase tracking-[0.3em] text-slate-400" htmlFor="window-start">
             Start time
           </label>
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p className="mt-2 text-xs text-slate-500">
+            {canEditWindow ? "Editing is open during your window." : "Locked until your window opens."}
+          </p>
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <input
               id="window-start"
               type="time"
               value={windowStart}
-              onChange={(event) => setWindowStart(event.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-mist focus:border-mint/60 focus:outline-none sm:w-auto"
+              onChange={(event) => {
+                if (!canEditWindow) return;
+                setWindowStart(event.target.value);
+              }}
+              disabled={!canEditWindow}
+              className="w-full min-h-[44px] rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-base text-mist focus:border-mint/60 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:text-sm"
             />
             <span className="text-xs text-slate-400">
               Window: {windowStartLabel} – {windowEndLabel}

@@ -11,7 +11,7 @@ const ReviewView = () => {
   const [confettiKey, setConfettiKey] = useState(0);
 
   const activeEntries = useMemo(
-    () => entries.filter((entry) => entry.status !== "resolved"),
+    () => entries.filter((entry) => entry.status === "open"),
     [entries]
   );
 
