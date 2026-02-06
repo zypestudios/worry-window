@@ -8,7 +8,9 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["icons/icon.svg"],
+      minify: false,
       workbox: {
+        mode: "development",
         navigateFallback: "/index.html"
       },
       manifest: {
